@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <style>
+        /* Signature Font load karne ke liye */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: #fce4ec;
+            font-family: 'Arial', sans-serif; overflow: hidden; position: relative;
+        }
+
+        /* --- Open Button Styling --- */
+        #openBtn {
+            padding: 18px 45px; font-size: 22px; font-weight: bold;
+            background: linear-gradient(45deg, #d81b60, #ff4081); color: white;
+            border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.4); z-index: 100;
+        }
+
+        /* --- White Frame (Jisme card aayega) --- */
+        #whiteFrame {
+            display: none; /* Shuru mein hide rahega */
+            position: absolute;
+            background: #ffffff; 
+            
+            /* FRAME KO CHHOTA-BADA KARNE KE LIYE (Width) */
+            width: 90%;       
+            max-width: 400px; 
+            
+            /* FRAME KO NICHE SE CROP KARNE KE LIYE PADDING */
+            padding: 15px 15px 8px 15px; 
+            
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center; 
+            z-index: 10;
+            
+            /* Animation ke liye starting point */
+            transform: scale(0); 
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Jab open button dabega tab ye class add hogi */
+        .show-card { 
+            transform: scale(1) !important; 
+            opacity: 1 !important; 
+        }
+
+        /* --- Card Ki Photo --- */
+        .card-image {
+            width: 100%;
+            height: auto; 
+            border-radius: 12px; 
+            display: block;
+            image-rendering: high-quality; /* Photo ko HD rakhne ke liye */
+        }
+
+        /* --- Shubh Vivah Text --- */
+        .shubh-vivah { 
+            color: #ad1457; 
+            font-weight: bold; 
+            font-size: 1.5rem; 
+            margin-top: 12px;    
+            margin-bottom: 2px;  
+        }
+
+        /* --- Atithi Ka Naam (Signature Style) --- */
+        .guest-name {
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.5rem; 
+            color: #d81b60; 
+            font-weight: bold;
+            margin-top: 0px; 
+            margin-bottom: 5px; 
+        }
+    </style>
+</head>
+<body>
+
+    <button id="openBtn" onclick="openCard()">पधारिये श्रीमान (ओपन करें)</button>
+
+    <div id="whiteFrame">
+        <img src="https://iili.io/qGjVMIj.jpg" onerror="this.src='https://iili.io/qGjVMIj.png'" alt="Wedding Card" class="card-image">
+        
+        <div class="shubh-vivah">|| शुभ विवाह ||</div>
+        
+        <div class="guest-name">Dear Pintu</div>
+    </div>
+
+    <script>
+        function openCard() {
+            // Button ko hide karo
+            document.getElementById('openBtn').style.display = 'none';
+            
+            // Frame ko display block karo
+            const frame = document.getElementById('whiteFrame');
+            frame.style.display = 'block';
+            
+            // Thode se delay ke baad animation class add karo jisse zoom effect aaye
+            setTimeout(() => {
+                frame.classList.add('show-card');
+            }, 50);
+        }
+    </script>
+</body>
+</html>
